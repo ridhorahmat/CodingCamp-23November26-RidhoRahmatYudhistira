@@ -162,6 +162,11 @@ select:focus {
   margin: 0 auto;
 }
 
+.chart-box {
+  position: relative;
+  height: 300px;
+}
+
 /* ===== Transaction list ===== */
 .list-header {
   display: flex;
@@ -225,7 +230,7 @@ select:focus {
   padding: 12px 0;
 }
 
-.hidden { display: none; }
+.hidden { display: none !important; }
 
 .footer {
   text-align: center;

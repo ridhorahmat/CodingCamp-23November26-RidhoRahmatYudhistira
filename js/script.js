@@ -29,6 +29,7 @@ const listEl = document.getElementById("transactionList");
 const listEmptyEl = document.getElementById("listEmpty");
 const sortSelect = document.getElementById("sortSelect");
 const chartCanvas = document.getElementById("categoryChart");
+const chartBox = document.getElementById("chartBox");
 const chartEmptyEl = document.getElementById("chartEmpty");
 const themeToggle = document.getElementById("themeToggle");
 
@@ -149,9 +150,10 @@ function renderChart() {
   const hasData = labels.length > 0;
 
   chartEmptyEl.classList.toggle("hidden", hasData);
-  chartCanvas.classList.toggle("hidden", !hasData);
+  chartBox.classList.toggle("hidden", !hasData);
 
-  if (typeof Chart === "undefined") return; // CDN not loaded (offline)
+  // CDN not loaded (offline) or nothing to draw yet
+  if (typeof Chart === "undefined" || !hasData) return;
 
   const textColor = getComputedStyle(document.body).getPropertyValue("--text").trim();
 
@@ -161,6 +163,7 @@ function renderChart() {
       data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 1 }] },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: {
           legend: { position: "bottom", labels: { color: textColor } },
           tooltip: {
@@ -180,6 +183,7 @@ function renderChart() {
     chart.data.datasets[0].data = data;
     chart.data.datasets[0].backgroundColor = colors;
     chart.options.plugins.legend.labels.color = textColor;
+    chart.resize(); // box may have just been un-hidden
     chart.update();
   }
 }
