@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Expense Visualizer</h1>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button>
+    </header>
+
+    <!-- Total Balance -->
+    <section class="card balance-card">
+      <p class="label">Total Spending</p>
+      <h2 id="totalBalance">Rp0</h2>
+      <p class="sub" id="totalCount">0 transactions</p>
+    </section>
+
+    <!-- Input Form -->
+    <section class="card">
+      <h3>Add Transaction</h3>
+      <form id="transactionForm" novalidate>
+        <div class="field">
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" placeholder="e.g. Nasi goreng" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="amount">Amount (Rp)</label>
+          <input type="number" id="amount" placeholder="e.g. 25000" min="1" step="any" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+        <p id="formError" class="error" role="alert"></p>
+        <button type="submit" class="btn primary">Add Transaction</button>
+      </form>
+
+      <!-- Optional: Custom Category -->
+      <details class="custom-cat">
+        <summary>+ Add custom category</summary>
+        <div class="inline-form">
+          <input type="text" id="newCategory" placeholder="e.g. Bills" maxlength="20" />
+          <button type="button" id="addCategoryBtn" class="btn">Add</button>
+        </div>
+        <p id="categoryError" class="error" role="alert"></p>
+      </details>
+    </section>
+
+    <!-- Chart -->
+    <section class="card">
+      <h3>Spending by Category</h3>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+        <p id="chartEmpty" class="empty">No data yet. Add a transaction to see the chart.</p>
+      </div>
+    </section>
+
+    <!-- Transaction List -->
+    <section class="card">
+      <div class="list-header">
+        <h3>Transactions</h3>
+        <select id="sortSelect" aria-label="Sort transactions">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="amount-desc">Amount: high → low</option>
+          <option value="amount-asc">Amount: low → high</option>
+          <option value="category">Category (A–Z)</option>
+        </select>
+      </div>
+      <ul id="transactionList" class="transaction-list"></ul>
+      <p id="listEmpty" class="empty">No transactions yet.</p>
+    </section>
+
+    <footer class="footer">Data saved locally in your browser.</footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
